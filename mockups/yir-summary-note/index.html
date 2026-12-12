@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Year in review summary card, the small note next to a number</title>
+<style>
+/* The note beside a big number on the Year in review summary card ("Oct 94 h",
+   "592 +14"). The owner, 12 Dec: "the hours next to the Oct could be shown a bit
+   better". Card CSS copied from web/index.html (.show .card-sum), Ember accent. */
+:root {
+  color-scheme: dark;
+  --s-ink: #ffffff; --s-ink-2: #c3c2b7; --s-muted: #8f8e88; --s-accent: #f08a4f;
+  --s-good: #3ccf3c; --s-down: #e3a35a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0b0d; color: var(--s-ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+.lede { color: var(--s-ink-2); max-width: 820px; margin: 0 0 24px; }
+.mock-tag { position: fixed; right: 12px; bottom: 12px; font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #e5a000; color: #000; padding: 3px 8px; border-radius: 6px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(640px, 1fr)); gap: 28px; }
+.opt h2 { font-size: 15px; margin: 0 0 4px; } .opt h2 .k { font-family: ui-monospace, Consolas, monospace; color: var(--s-accent); margin-right: 8px; }
+.opt p { color: var(--s-ink-2); margin: 0 0 12px; font-size: 13px; min-height: 2.9em; }
+.opt.live h2::after { content: "live in 1.8.1"; font-size: 11px; font-weight: 700; margin-left: 10px; padding: 2px 7px; border-radius: 6px; background: #3a2a20; color: var(--s-accent); }
+
+/* the card, as on the page */
+.card-sum { background: linear-gradient(160deg, color-mix(in srgb, var(--s-accent) 38%, #0b0b0d), #15171d 70%); border-radius: 20px; padding: 28px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.card-sum .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.card-sum .hd b { font-size: 22px; } .card-sum .hd span { color: var(--s-ink-2); font-size: 14px; }
+.card-sum .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
+.card-sum .g span { display: block; color: var(--s-ink-2); font-size: 13px; }
+.card-sum .g b { font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card-sum .g em { font-style: normal; }
+.card-sum .g em.note { color: var(--s-ink-2); }
+.card-sum .g em.up { color: var(--s-good); } .card-sum .g em.down { color: var(--s-down); }
+.card-sum .tops { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.card-sum .tops div { border-radius: 6px; aspect-ratio: 231 / 87; background: #242422; }
+
+/* A: before (1.8.0) */
+.A .g em { font-size: 12.5px; margin-left: 4px; }
+/* B: live now */
+.B .g em { font-size: 16px; font-weight: 600; margin-left: 8px; white-space: nowrap; }
+.B .g em.note { font-weight: 500; }
+/* C: note on its own line under the number */
+.C .g em { display: block; font-size: 13px; margin-top: 1px; }
+/* D: chip */
+.D .g em { font-size: 13px; font-weight: 600; margin-left: 8px; padding: 2px 8px; border-radius: 999px; vertical-align: 5px; white-space: nowrap;
+  background: rgba(255, 255, 255, .08); }
+.D .g em.up { background: color-mix(in srgb, var(--s-good) 16%, transparent); }
+.D .g em.down { background: color-mix(in srgb, var(--s-down) 16%, transparent); }
+/* E: same size as the number, lighter weight (reads as one value: "Oct 94 h") */
+.E .g em { font-size: 28px; font-weight: 400; margin-left: 10px; letter-spacing: -.02em; }
+.E .g em.up, .E .g em.down { font-size: 16px; font-weight: 600; margin-left: 8px; letter-spacing: 0; }
+.E .g em.note { color: var(--s-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Year in review summary card: the note next to a number</h1>
+  <p class="lede">Your screenshot showed "Oct" with a tiny grey "94 h" squeezed against it. The +/− changes against last year use the same style, so each option changes both. The numbers are invented (Ember accent). <b>B</b> is what 1.8.1 shipped without asking first. Pick a letter.</p>
+  <div class="opts" id="opts"></div>
+</div>
+<div class="mock-tag">MOCKUP</div>
+<script>
+const OPTS = [
+  ["A", "Before (1.8.0)", "12.5 px, 4 px gap. Hard to read and looks attached to the number."],
+  ["B", "Bigger inline note", "16 px semi-bold, 8 px gap, same line. Readable, but still a second voice beside the number."],
+  ["C", "Note on its own line", "Number alone; the note sits underneath at label size. Calmest, makes each cell a little taller."],
+  ["D", "Chip", "The note in a soft pill, tinted green or orange for changes. Clearly separate, a bit more decoration."],
+  ["E", "Same size, lighter", "\"Oct 94 h\" as one value: hours at full size in a light weight. Changes stay as in B."],
+];
+const CELLS = [
+  ["Hours played", "592", "+14", "up"], ["Days played", "285", "-6", "down"], ["Longest streak", "20 d", "-4", "down"],
+  ["Games played", "19", "+1", "up"], ["New to you", "9", "", ""], ["Top month", "Oct", "94 h", "note"],
+];
+document.getElementById("opts").innerHTML = OPTS.map(([k, t, d]) => `
+  <div class="opt${k === "B" ? " live" : ""}"><h2><span class="k">${k}</span>${t}</h2><p>${d}</p>
+    <div class="card-sum ${k}"><div class="hd"><b>Demo Player's 2026</b><span>Jan 1 to Dec 12, vs 2025</span></div>
+      <div class="g">${CELLS.map(([l, v, e, c]) => `<div><span>${l}</span><b>${v}</b>${e ? `<em class="${c}">${e}</em>` : ""}</div>`).join("")}</div>
+      <div class="tops">${"<div></div>".repeat(5)}</div></div></div>`).join("");
+</script>
+</body>
+</html>
