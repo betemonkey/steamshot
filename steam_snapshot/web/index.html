@@ -483,7 +483,8 @@ dialog.yir-dlg .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .show .card-sum .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
 .show .card-sum .g span { display: block; color: var(--s-ink-2); font-size: 13px; }
 .show .card-sum .g b { font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.show .card-sum .g em { font-style: normal; font-size: 12.5px; margin-left: 4px; }
+.show .card-sum .g em { font-style: normal; font-size: 16px; font-weight: 600; margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.show .card-sum .g em.note { color: var(--s-ink-2); font-weight: 500; }
 .show .card-sum .tops { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .show .card-sum .tops div { border-radius: 6px; aspect-ratio: 231 / 87; background: #242422 center/cover; }
 .show .sum-actions { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
@@ -1667,7 +1668,7 @@ function yirSlides(Y) {
                ["Longest streak", cur.best.len + " d", em(cur.best.len, prev ? prev.best.len : 0)],
                ["Games played", nGames, em(nGames, prev ? prev.ranking.length : 0)],
                ["New to you", Y.fresh.length, ""],
-               ["Top month", tm, cur.total ? `<em style="color:var(--s-ink-2)">${hrs(months[topM])}</em>` : ""]];
+               ["Top month", tm, cur.total ? `<em class="note">${hrs(months[topM])}</em>` : "", cur.total ? hrs(months[topM]) : ""]];
   out.push(`<section class="slide"><div class="card-sum">
       <div class="hd"><b>${esc(Y.persona ? Y.persona + "'s " : "")}${year}</b><span>${whole && !partial ? "All year" : fmtDay(cov.from) + " to " + fmtDay(w.end)}${prev ? `, vs ${py}` : ""}</span></div>
       <div class="g">${Y.summary.map(([l, v, e]) => `<div><span>${l}</span><b>${v}</b>${e}</div>`).join("")}</div>
@@ -1810,10 +1811,12 @@ function yirSaveImage(Y) {
   g.fillStyle = "#c3c2b7"; g.font = font("26px");
   const whole = Y.w.end.endsWith("12-31");
   g.fillText(`${whole && !Y.cov.partial ? "All year" : fmtDay(Y.cov.from) + " to " + fmtDay(Y.w.end)}${Y.prev ? ", compared with " + (Y.year - 1) : ""}`, 70, 165);
-  Y.summary.forEach(([label, value], i) => {
+  Y.summary.forEach(([label, value, , note], i) => {
     const x = 70 + (i % 3) * 360, y = 270 + Math.floor(i / 3) * 150;
     g.fillStyle = "#c3c2b7"; g.font = font("24px"); g.fillText(label, x, y);
     g.fillStyle = "#ffffff"; g.font = font("bold 64px"); g.fillText(String(value), x, y + 70);
+    if (note) { const nx = x + g.measureText(String(value)).width + 14;
+      g.fillStyle = "#c3c2b7"; g.font = font("600 32px"); g.fillText(note, nx, y + 70); }
   });
   const lead = Y.cur.ranking[0];
   g.fillStyle = "#8f8e88"; g.font = font("22px");
