@@ -22,7 +22,7 @@ h1 { font-size: 22px; margin: 0 0 6px; }
 .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(640px, 1fr)); gap: 28px; }
 .opt h2 { font-size: 15px; margin: 0 0 4px; } .opt h2 .k { font-family: ui-monospace, Consolas, monospace; color: var(--s-accent); margin-right: 8px; }
 .opt p { color: var(--s-ink-2); margin: 0 0 12px; font-size: 13px; min-height: 2.9em; }
-.opt.live h2::after { content: "live in 1.8.1"; font-size: 11px; font-weight: 700; margin-left: 10px; padding: 2px 7px; border-radius: 6px; background: #3a2a20; color: var(--s-accent); }
+.opt.live h2::after { content: "live in 1.8.1 (picked)"; font-size: 11px; font-weight: 700; margin-left: 10px; padding: 2px 7px; border-radius: 6px; background: #3a2a20; color: var(--s-accent); }
 
 /* the card, as on the page */
 .card-sum { background: linear-gradient(160deg, color-mix(in srgb, var(--s-accent) 38%, #0b0b0d), #15171d 70%); border-radius: 20px; padding: 28px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
@@ -58,7 +58,7 @@ h1 { font-size: 22px; margin: 0 0 6px; }
 <body>
 <div class="wrap">
   <h1>Year in review summary card: the note next to a number</h1>
-  <p class="lede">Your screenshot showed "Oct" with a tiny grey "94 h" squeezed against it. The +/− changes against last year use the same style, so each option changes both. The numbers are invented (Ember accent). <b>B</b> is what 1.8.1 shipped without asking first. Pick a letter.</p>
+  <p class="lede">Your screenshot showed "Oct" with a tiny grey "94 h" squeezed against it. The +/− changes against last year use the same style, so each option changes both. The numbers are invented (Ember accent). <b>D</b> was picked and is live in 1.8.1 (B was shipped first without asking).</p>
   <div class="opts" id="opts"></div>
 </div>
 <div class="mock-tag">MOCKUP</div>
@@ -75,7 +75,7 @@ const CELLS = [
   ["Games played", "19", "+1", "up"], ["New to you", "9", "", ""], ["Top month", "Oct", "94 h", "note"],
 ];
 document.getElementById("opts").innerHTML = OPTS.map(([k, t, d]) => `
-  <div class="opt${k === "B" ? " live" : ""}"><h2><span class="k">${k}</span>${t}</h2><p>${d}</p>
+  <div class="opt${k === "D" ? " live" : ""}"><h2><span class="k">${k}</span>${t}</h2><p>${d}</p>
     <div class="card-sum ${k}"><div class="hd"><b>Demo Player's 2026</b><span>Jan 1 to Dec 12, vs 2025</span></div>
       <div class="g">${CELLS.map(([l, v, e, c]) => `<div><span>${l}</span><b>${v}</b>${e ? `<em class="${c}">${e}</em>` : ""}</div>`).join("")}</div>
       <div class="tops">${"<div></div>".repeat(5)}</div></div></div>`).join("");

@@ -483,8 +483,11 @@ dialog.yir-dlg .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .show .card-sum .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
 .show .card-sum .g span { display: block; color: var(--s-ink-2); font-size: 13px; }
 .show .card-sum .g b { font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.show .card-sum .g em { font-style: normal; font-size: 16px; font-weight: 600; margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.show .card-sum .g em.note { color: var(--s-ink-2); font-weight: 500; }
+.show .card-sum .g em { font-style: normal; font-size: 13px; font-weight: 600; margin-left: 8px; padding: 2px 8px; border-radius: 999px; vertical-align: 5px;
+  font-variant-numeric: tabular-nums; white-space: nowrap; background: rgba(255, 255, 255, .08); }
+.show .card-sum .g em.note { color: var(--s-ink-2); }
+.show .card-sum .g em.up { background: color-mix(in srgb, var(--s-good) 16%, transparent); }
+.show .card-sum .g em.down { background: color-mix(in srgb, var(--s-down) 16%, transparent); }
 .show .card-sum .tops { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .show .card-sum .tops div { border-radius: 6px; aspect-ratio: 231 / 87; background: #242422 center/cover; }
 .show .sum-actions { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
@@ -1815,8 +1818,11 @@ function yirSaveImage(Y) {
     const x = 70 + (i % 3) * 360, y = 270 + Math.floor(i / 3) * 150;
     g.fillStyle = "#c3c2b7"; g.font = font("24px"); g.fillText(label, x, y);
     g.fillStyle = "#ffffff"; g.font = font("bold 64px"); g.fillText(String(value), x, y + 70);
-    if (note) { const nx = x + g.measureText(String(value)).width + 14;
-      g.fillStyle = "#c3c2b7"; g.font = font("600 32px"); g.fillText(note, nx, y + 70); }
+    if (note) { // the same chip as on the card
+      const nx = x + g.measureText(String(value)).width + 16;
+      g.font = font("600 26px"); const tw = g.measureText(note).width, ph = 40, py = y + 70 - 38;
+      g.fillStyle = "rgba(255, 255, 255, .1)"; g.beginPath(); g.roundRect(nx, py, tw + 28, ph, ph / 2); g.fill();
+      g.fillStyle = "#c3c2b7"; g.fillText(note, nx + 14, py + 29); }
   });
   const lead = Y.cur.ranking[0];
   g.fillStyle = "#8f8e88"; g.font = font("22px");
